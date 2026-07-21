@@ -88,10 +88,8 @@ export default function RegistrationForm({ event }: RegistrationFormProps) {
       console.error("Failed to save registration to localStorage:", err);
     }
 
-    setTimeout(() => {
-      setIsSubmitting(false);
-      router.push(`/registration/success?id=${registrationId}`);
-    }, 400);
+    setIsSubmitting(false);
+    router.push(`/registration/success?id=${registrationId}`);
   };
 
   return (

@@ -1,0 +1,81 @@
+{
+  "projectId": "c3cb5b85-5b95-45c1-afbd-72f97eadec66",
+  "type": "frontend",
+  "name": "DevMeet End-to-End User Journey & Functionality Test",
+  "description": "Comprehensive E2E test verifying home page, event search & category filter, dynamic event detail, registration flow with localStorage & confirmation ticket, mobile navigation, and contact form submission on https://devmeet-omega.vercel.app/",
+  "priority": "p0",
+  "planSteps": [
+    {
+      "type": "action",
+      "description": "Navigate to the home page https://devmeet-omega.vercel.app/"
+    },
+    {
+      "type": "assertion",
+      "description": "Verify home page title 'DevMeet', hero headline, stats counter (50+ Events, 12,000+ Developers), and featured event cards are visible."
+    },
+    {
+      "type": "action",
+      "description": "Click on 'ค้นหากิจกรรมทั้งหมด' or navigate to /events"
+    },
+    {
+      "type": "assertion",
+      "description": "Assert that the event listing page loads showing search input bar and category filter pills."
+    },
+    {
+      "type": "action",
+      "description": "Type 'React' into the search input box"
+    },
+    {
+      "type": "assertion",
+      "description": "Verify that the event cards are filtered to display events matching 'React'."
+    },
+    {
+      "type": "action",
+      "description": "Click on category filter pill 'AI & ML'"
+    },
+    {
+      "type": "assertion",
+      "description": "Verify that only AI & ML category events are displayed."
+    },
+    {
+      "type": "action",
+      "description": "Click 'ล้างตัวกรองทั้งหมด' or clear search to reset filters"
+    },
+    {
+      "type": "action",
+      "description": "Click on 'ดูรายละเอียด' for the event 'React & Next.js Modern Architecture Summit 2026'"
+    },
+    {
+      "type": "assertion",
+      "description": "Verify event detail page /events/react-summit-2026 loads with banner, event date, venue, agenda schedule list, and speakers."
+    },
+    {
+      "type": "action",
+      "description": "Click on 'ลงทะเบียนเข้าร่วมงานทันที'"
+    },
+    {
+      "type": "assertion",
+      "description": "Assert registration page /events/react-summit-2026/register displays event header summary and registration form."
+    },
+    {
+      "type": "action",
+      "description": "Fill in full name 'สมชาย ทดสอบ', email 'somchai.test@example.com', phone '0812345678', select experience level 'Intermediate', and check agreement checkbox."
+    },
+    {
+      "type": "action",
+      "description": "Click 'ยืนยันลงทะเบียนเข้าร่วมงาน'"
+    },
+    {
+      "type": "assertion",
+      "description": "Assert redirection to /registration/success displaying success banner, ticket ID, participant name 'สมชาย ทดสอบ', and event info."
+    },
+    {
+      "type": "action",
+      "description": "Navigate to /contact page and fill out contact form with Name 'สมหญิง', Email 'somying@example.com', Subject 'สอบถาม', Message 'ทดสอบส่งข้อความ' and click submit."
+    },
+    {
+      "type": "assertion",
+      "description": "Verify success confirmation message 'ส่งข้อความเรียบร้อยแล้ว!' is displayed."
+    }
+  ]
+}

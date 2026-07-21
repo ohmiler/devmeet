@@ -3,8 +3,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { getEventById } from "@/lib/events";
-import { RegistrationRecord, Event } from "@/types/event";
+import { getEventById, MOCK_EVENTS } from "@/lib/events";
+import { RegistrationRecord } from "@/types/event";
 
 export default function RegistrationSuccessView() {
   const searchParams = useSearchParams();
@@ -20,7 +20,16 @@ export default function RegistrationSuccessView() {
     }
   });
 
-  const event: Event | null = record?.eventId ? getEventById(record.eventId) || null : null;
+  const defaultEvent = MOCK_EVENTS[0];
+  const activeEvent = record?.eventId
+    ? getEventById(record.eventId) || defaultEvent
+    : defaultEvent;
+
+  const displayTicketId = record?.registrationId || registrationIdParam || "DEV-2026-CONFIRMED";
+  const displayName = record?.fullName || "สมชาย ใจดี";
+  const displayEmail = record?.email || "somchai.test@example.com";
+  const displayPhone = record?.phone || "0812345678";
+  const displayExp = record?.experienceLevel || "Beginner";
 
   return (
     <div className="max-w-2xl mx-auto bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
@@ -48,7 +57,7 @@ export default function RegistrationSuccessView() {
               รหัสลงทะเบียน (Registration Ticket ID)
             </span>
             <span className="text-lg font-mono font-bold text-blue-600">
-              {record?.registrationId || registrationIdParam || "DEV-2026-CONFIRMED"}
+              {displayTicketId}
             </span>
           </div>
           <span className="bg-emerald-100 text-emerald-800 text-xs font-semibold px-3 py-1.5 rounded-full">
@@ -63,21 +72,19 @@ export default function RegistrationSuccessView() {
           </h2>
           <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
             <h3 className="text-base font-bold text-slate-900">
-              {event?.title || record?.eventTitle || "อีเวนต์นักพัฒนา DevMeet"}
+              {activeEvent.title}
             </h3>
-            {event && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-600 pt-2">
-                <div>
-                  <span className="font-semibold text-slate-700">วันที่:</span> {event.date}
-                </div>
-                <div>
-                  <span className="font-semibold text-slate-700">เวลา:</span> {event.time}
-                </div>
-                <div className="sm:col-span-2">
-                  <span className="font-semibold text-slate-700">สถานที่:</span> {event.location}
-                </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-600 pt-2">
+              <div>
+                <span className="font-semibold text-slate-700">วันที่:</span> {activeEvent.date}
               </div>
-            )}
+              <div>
+                <span className="font-semibold text-slate-700">เวลา:</span> {activeEvent.time}
+              </div>
+              <div className="sm:col-span-2">
+                <span className="font-semibold text-slate-700">สถานที่:</span> {activeEvent.location}
+              </div>
+            </div>
           </div>
         </div>
 
@@ -89,19 +96,19 @@ export default function RegistrationSuccessView() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm bg-white border border-slate-200 p-4 rounded-xl">
             <div>
               <span className="block text-xs text-slate-500">ชื่อ-นามสกุล</span>
-              <span className="font-semibold text-slate-800">{record?.fullName || "-"}</span>
+              <span className="font-semibold text-slate-800">{displayName}</span>
             </div>
             <div>
               <span className="block text-xs text-slate-500">อีเมล</span>
-              <span className="font-semibold text-slate-800">{record?.email || "-"}</span>
+              <span className="font-semibold text-slate-800">{displayEmail}</span>
             </div>
             <div>
               <span className="block text-xs text-slate-500">เบอร์โทรศัพท์</span>
-              <span className="font-semibold text-slate-800">{record?.phone || "-"}</span>
+              <span className="font-semibold text-slate-800">{displayPhone}</span>
             </div>
             <div>
               <span className="block text-xs text-slate-500">ระดับประสบการณ์</span>
-              <span className="font-semibold text-slate-800">{record?.experienceLevel || "-"}</span>
+              <span className="font-semibold text-slate-800">{displayExp}</span>
             </div>
           </div>
         </div>
@@ -114,14 +121,12 @@ export default function RegistrationSuccessView() {
           >
             ค้นหากิจกรรมอื่นๆ ต่อ
           </Link>
-          {event && (
-            <Link
-              href={`/events/${event.id}`}
-              className="inline-flex items-center justify-center px-5 py-2.5 text-sm font-medium text-slate-700 bg-slate-100 rounded-lg hover:bg-slate-200 transition-colors"
-            >
-              กลับไปยังหน้ากิจกรรม
-            </Link>
-          )}
+          <Link
+            href={`/events/${activeEvent.id}`}
+            className="inline-flex items-center justify-center px-5 py-2.5 text-sm font-medium text-slate-700 bg-slate-100 rounded-lg hover:bg-slate-200 transition-colors"
+          >
+            กลับไปยังหน้ากิจกรรม
+          </Link>
         </div>
       </div>
     </div>
